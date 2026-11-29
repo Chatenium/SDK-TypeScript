@@ -4,11 +4,11 @@ type OmitContactIdArg<T> = T extends (first: any, ...args: infer Rest) => infer 
     ? (...args: Rest) => R
     : T;
 
-type WrappedDMHandler<T> = {
+export type WrappedDMHandler<T> = {
     [K in keyof T]: T[K] extends (...args: any[]) => any ? OmitContactIdArg<T[K]> : T[K];
 };
 
-export function createDMHandler<TFirst>(instance: DirectMessagingApi, contactId: TFirst): WrappedDMHandler<DirectMessagingApi> {
+export function createDMWrapper<TFirst>(instance: DirectMessagingApi, contactId: TFirst): WrappedDMHandler<DirectMessagingApi> {
     return new Proxy(instance, {
         get(target, prop, receiver) {
             const value = Reflect.get(target, prop, receiver);

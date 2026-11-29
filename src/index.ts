@@ -72,4 +72,5 @@ export class ChateniumClient {
 }
 
 export * from "./services/auth";
+export * from "./services/dm";
 export * from "./generated";
