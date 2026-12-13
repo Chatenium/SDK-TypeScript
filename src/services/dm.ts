@@ -8,7 +8,7 @@ export type WrappedDMHandler<T> = {
     [K in keyof T]: T[K] extends (...args: any[]) => any ? OmitContactIdArg<T[K]> : T[K];
 };
 
-export function createDMWrapper<TFirst>(instance: DirectMessagingApi, contactId: TFirst): WrappedDMHandler<DirectMessagingApi> {
+export function createDMWrapper(instance: DirectMessagingApi, contactId: string): WrappedDMHandler<DirectMessagingApi> {
     return new Proxy(instance, {
         get(target, prop, receiver) {
             const value = Reflect.get(target, prop, receiver);

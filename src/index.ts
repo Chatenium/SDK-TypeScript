@@ -3,10 +3,9 @@ import {
     AccountApi,
     Configuration,
     ContactsApi,
-    DirectMessagingApi,
     FileTransferApi,
     CascadeApi, ThreadApi, ThreadMessage, ThreadMessagesApi, PicturesCreatorApi, PicturesApi, PictureCommentsApi,
-    PictureAlbumApi, CascadeInviteApi, RanksApi
+    PictureAlbumApi, CascadeInviteApi, RanksApi, DirectMessagingApi
 } from "./generated";
 
 export class ChateniumClient {
@@ -73,4 +72,6 @@ export class ChateniumClient {
 
 export * from "./services/auth";
 export * from "./services/dm";
+export * from "./services/cascade";
+export * from "./services/threadMessage";
 export * from "./generated";
