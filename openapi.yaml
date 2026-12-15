@@ -1618,6 +1618,26 @@ paths:
           $ref: '#/components/responses/ErrorBody'
         '500':
           $ref: '#/components/responses/ErrorBody'
+    get:
+      tags:
+        - Thread
+      summary: Get thread
+      description: Fetches the thread's data by it's ID
+      operationId: getThread
+      parameters:
+        - $ref: '#/components/parameters/CascadeIdParam'
+        - $ref: '#/components/parameters/ThreadIdParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Thread'
+        '400':
+          $ref: '#/components/responses/ErrorBody'
+        '500':
+          $ref: '#/components/responses/ErrorBody'
   /cascades/{cascadeId}/threads/{threadId}/messages/:
     delete:
       tags:
