@@ -1827,7 +1827,7 @@ paths:
   /cascades/{cascadeId}/threads/{threadId}/messages/upload/register:
     post:
       tags:
-        - Direct messaging
+        - Thread Messages
       summary: Register attachment(s) upload
       description: Registers the upload(s) and returns necessary data to complete the actual upload
       operationId: TMRegisterAttachmentUploads
@@ -1857,7 +1857,7 @@ paths:
   /cascades/{cascadeId}/threads/{threadId}/messages/upload/complete:
     post:
       tags:
-        - Direct messaging
+        - Thread Messages
       summary: Complete attachment upload
       description: Marks the upload as completed. After that the fileId can be provided when sending a message.
       operationId: TMCompleteAttachmentUpload
